@@ -249,7 +249,11 @@ trader config check [--online]
 
 ---
 
-## 13. Estructura y cómo extenderlo
+## 13. Especificaciones
+
+Las especificaciones del proyecto están en la carpeta [`spec/`](spec/README.md), con su versión, estado e historial: contexto de mercado (01), programa de terminal (02) y ejecución de órdenes con IBKR y Binance (03, en validación). Cada cambio de diseño se escribe ahí antes de tocar código.
+
+## 14. Estructura y cómo extenderlo
 
 ```
 trader/
@@ -262,6 +266,7 @@ trader/
   data/           proveedores de velas (CSV)
   strategies/     estrategias de entrada
 tests/            59 tests
+spec/             especificaciones versionadas
 ```
 
 **Agregar una estrategia** (solo decide entradas; las salidas las resuelve `exits.py`):
