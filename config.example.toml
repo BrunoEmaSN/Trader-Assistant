@@ -1,0 +1,36 @@
+# Copiá este archivo a config.toml y ajustalo. Los secretos (claves) NO van acá: van en .env.
+# Orden de prioridad: valores por defecto < config.toml < variables TRADER_SECCION__CLAVE < flags de la CLI.
+
+[general]
+asset = "NVDA"
+timeframe = "5m"                       # 1m | 5m | 15m | 1h | 1d: define cada cuánto se refresca el contexto
+display_tz = "America/Argentina/Buenos_Aires"
+
+[context]
+alert_threshold = 70                   # relevancia (0-100) desde la cual un ítem se destaca con ★
+finnhub_max_per_min = 30               # tope de pedidos/min a Finnhub (el plan gratuito permite hasta 60)
+db_path = "data/contexto.db"
+macro_file = "data/macro_events.json"  # calendario macro (y fechas de earnings) cargado a mano
+
+[exits]
+targets = [[0.50, 1.0], [0.25, 1.618]] # (fracción de la posición, múltiplo de R); el resto sale por trailing/horario
+trail_span = 20                        # EMA del trailing para el remanente; 0 = sin trailing
+be_after_first = false                 # mover el stop a breakeven tras el primer objetivo
+cost_r = 0.05                          # comisión + slippage por trade, en R
+
+[strategy]
+name = "ejemplo_ruptura"               # ESTRATEGIA DE EJEMPLO: solo prueba el flujo
+params = { lookback = 20, max_hold = 48 }
+
+[data]
+provider = "csv"
+path = "data/nvda_5m.csv"              # tus velas: ver README, sección "Datos históricos"
+start = ""                             # opcional, AAAA-MM-DD
+end = ""
+
+[backtest]
+oos_fraction = 0.3                     # último 30% de las velas queda fuera de muestra; 0 = sin corte
+
+[alerts]                               # reservado para la v1 (watch)
+bell = true
+desktop = false

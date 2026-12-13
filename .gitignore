@@ -1,0 +1,9 @@
+.env
+config.toml
+data/*.db
+data/nvda_*.csv
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
